@@ -31,6 +31,51 @@ public class g4 {
         graph[4].add(new Edge(4,3));
 
     }
+    public static void calcIndegree(ArrayList<Edge>[] graph, int[] indeg) {
+        for(int i=0;i<graph.length;i++) {
+            int v = i;
+            for(int j=0;j<graph[v].size();j++) {
+                Edge e = graph[v].get(i);
+                indeg[e.dest]++;
+            }
+        }
+    }
+    public static void kahnsAlgo(ArrayList<Edge>[] graph) { // topplogical sort using bfs (Kahn's Algorithm)
+        int[] indeg = new int[graph.length];
+        calcIndegree(graph, indeg);
+
+        Queue<Integer> q = new LinkedList<>();
+        for(int i=0;i<indeg.length;i++) { // initially adding vertices with indegree 0
+            if(indeg[i] == 0) {
+                q.add(i);
+            }
+        }
+
+        while(!q.isEmpty()) {
+            int curr = q.remove();
+            System.out.println(curr + " ");
+
+            for(int i=0;i<graph[curr].size();i++) {
+                Edge e = graph[curr].get(i);
+                indeg[e.dest]--;
+                if(indeg[e.dest] == 0) {
+                    q.add(e.dest);
+                }
+            }
+        }
+
+        System.out.println();
+    }
+    public static void allPaths(ArrayList<Edge>[] graph, int src, int dest, String path) { // expoenntial tc (O(v ^ v))
+        if(src == dest) {
+            System.out.println(path + dest);
+        }
+
+        for(int i=0;i<graph[src].size();i++) {
+            Edge e = graph[src].get(i);
+            allPaths(graph, e.dest, dest, path + src);
+        }
+    }
     public static void topSortUtil(ArrayList<Edge>[] graph, int curr, boolean[] vis, Stack<Integer> stack) {
         vis[curr] = true;
         for(int i=0;i<graph[curr].size();i++) {
